@@ -20,7 +20,7 @@ const encoding = {
     valueFor: symbol => symbol.length === 1 && /[A-Z]/.test(symbol)
       ? letterValues[symbol.charCodeAt(0) - 65]
       : digitValues[Number(symbol)],
-  }),
+  }).map(character => ({ ...character, svgFile: `morse/${character.symbol}.svg` })),
 };
 
 export default encoding;
